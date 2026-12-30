@@ -1,0 +1,63 @@
+{
+  "time": "2026-12-29 10:26:27",
+  "checks": [
+    {
+      "name": "登录页加载且标题正确",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "验证码登录成功并进入聊天页",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "聊天页主题/快捷问题已替换",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "聊天页真实提问得到长城 1987/文化遗产",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "时间轴全量总计 1273、47 年、峰值 2000 年 61 处",
+      "passed": true,
+      "detail": "当前筛选共 1273 处遗产 / 覆盖 47 个年份 / 峰值年份 2000（61 处）"
+    },
+    {
+      "name": "类别图显示 991/240/42",
+      "passed": true,
+      "detail": "文化遗产\n991 处\n77.8% | 自然遗产\n240 处\n18.9% | 文化与自然双重遗产\n42 处\n3.3%"
+    },
+    {
+      "name": "国家排行显示意大利 62、共 173 国",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "地图显示 1271 个代表点",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "四张 ECharts canvas 已渲染",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "时间轴类别筛选“自然遗产”后 240 处",
+      "passed": true,
+      "detail": "当前筛选共 240 处遗产 / 覆盖 45 个年份 / 峰值年份 1999（11 处）"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "screenshots": [
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage3_login.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage3_chat.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage3_dashboard.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage3_dashboard_filtered.png"
+  ]
+}

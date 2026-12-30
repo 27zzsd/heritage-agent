@@ -1,0 +1,311 @@
+{
+  "passed": 61,
+  "total": 61,
+  "checks": [
+    {
+      "name": "测试前没有遗留测试遗产",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "顶部改为三页签，默认只读进入遗产查询",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "大段 Hero 说明文字已移除",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 宽度没有横向溢出",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员密码框默认不可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未解锁时不显示数据管理面板",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "密码框可输入",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击解锁按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员面板出现三个数据操作按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员面板有回收站入口",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击批量导入",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击填入示例",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "示例包含六条虚构数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击校验",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "六条导入数据全部通过校验",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "校验后导入按钮可用",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击导入",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "批量导入后只看测试数据为 6 条",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击导出测试数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器下载了测试数据 JSON",
+      "passed": true,
+      "detail": "heritage-test-data-20261229-143154.json"
+    },
+    {
+      "name": "导出文件是可再次导入的 6 条数组",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "导出记录含国家与入选标准",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "核验摘要显示通过状态",
+      "passed": true,
+      "detail": "引用数据核验通过  引用的 1 个遗产节点当前均有效，且均为 UNESCO 原始数据。  工具 1 节点 1 有效 1"
+    },
+    {
+      "name": "trace 页面默认打开回答核验页签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "核验摘要能识别本地新增节点",
+      "passed": true,
+      "detail": "引用数据需留意  引用的 2 个遗产节点中：1 个为本地新增数据。  工具 2 节点 2 有效 2 新增 1"
+    },
+    {
+      "name": "回答涉及的节点列表中有本地新增标记",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击本地新增节点卡片",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "节点详情数据来源状态显示本地新增",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员页有“只看测试数据”筛选",
+      "passed": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "点击查询按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "页面重载后管理员解锁状态保持",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击 990001 删除",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "回收站确认框说明可恢复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "确认移入回收站",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后测试数据正式列表为 5 条",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "回收站页签出现 1 条数量提示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "核验摘要能识别回收站节点",
+      "passed": true,
+      "detail": "引用数据需留意  引用的 2 个遗产节点中：1 个已移入回收站；1 个为本地新增数据。  工具 2 节点 2 有效 1 回收站 1 新增 1"
+    },
+    {
+      "name": "核验摘要保留本地新增来源提示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员页有“只看测试数据”筛选",
+      "passed": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "点击查询按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "打开回收站子页签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "回收站列表显示刚删除的节点",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击恢复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后回收站为空",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击遗产数据子页签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后正式列表重新出现 6 条",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "再次删除 990001",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "确认第二次移入回收站",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "进入回收站",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击彻底删除 990001",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "彻底删除确认框有不可恢复提醒",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "确认彻底删除",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "彻底删除后回收站为空",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "切回遗产数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "删除 990002",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "确认移入回收站 990002",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "进入回收站准备清空",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击清空回收站",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "清空回收站确认框提示数量",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "确认清空回收站",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "清空回收站后为空",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

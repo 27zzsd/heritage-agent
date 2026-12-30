@@ -1,0 +1,58 @@
+{
+  "source_csv": "D:\\dsgongzuoqu\\heritage_agent\\data\\heritage_clean.csv",
+  "database": "heritage",
+  "csv_rows": 1273,
+  "idempotent": "MERGE + 唯一约束，可重复运行",
+  "constraints": [
+    {
+      "name": "heritage_id_unique",
+      "label": "Heritage",
+      "property": "id"
+    },
+    {
+      "name": "deleted_heritage_id_unique",
+      "label": "DeletedHeritage",
+      "property": "id"
+    },
+    {
+      "name": "country_iso_unique",
+      "label": "Country",
+      "property": "iso"
+    },
+    {
+      "name": "region_name_unique",
+      "label": "Region",
+      "property": "name"
+    },
+    {
+      "name": "category_code_unique",
+      "label": "Category",
+      "property": "code"
+    },
+    {
+      "name": "criterion_code_unique",
+      "label": "Criterion",
+      "property": "code"
+    }
+  ],
+  "node_counts": {
+    "heritage": 1273,
+    "country": 173,
+    "region": 5,
+    "category_with_code": 3,
+    "criterion": 9
+  },
+  "relationship_counts": {
+    "LOCATED_IN": 1378,
+    "IN_REGION": 1273,
+    "HAS_CATEGORY": 1273,
+    "MEETS_CRITERION": 2692
+  },
+  "notes": [
+    "当前连接独立 heritage 数据库，只导入世界遗产标签/关系，不含旧医疗节点。",
+    "若维护者把 NEO4J_DATABASE 指回旧的混合 neo4j 库，旧医疗 Category 没有 code，需用 code IS NOT NULL 或 HAS_CATEGORY 关系统计。",
+    "id=148 缺 iso_codes，保留 Heritage，但不建立 LOCATED_IN 关系。",
+    "重复导入会按 CSV 恢复真实遗产字段并清除管理员修改标记；回收站中同编号的真实遗产会先恢复到正式标签再更新。",
+    "编号不在 CSV 中的本地新增测试数据不会被导入脚本删除，仍保留在正式图谱或回收站。"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "passed": 30,
+  "total": 30,
+  "checks": [
+    {
+      "name": "回答来源链接直接进入遗产查询页",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "页面已删除回答核验页签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "两个编号一次显示两个地点",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "本地测试数据有明确标记",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数量提示显示回答涉及 2 处",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "单个编号自动打开对应详情",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "本地测试节点详情标记为本地新增",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "缺失字段不在地图/经纬度详情中输出",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "旧的回答溯源链接可回退到遗产查询",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击数据管理页签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "输入管理员密码",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击解锁",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击新增按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "新增表单默认只显示名称和介绍",
+      "passed": true,
+      "detail": "visible=2"
+    },
+    {
+      "name": "填写名称",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "填写大段介绍",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击自动识别",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "自动识别出年份和类别",
+      "passed": true,
+      "detail": "年份 2024 类别 文化遗产 地区 亚洲和太平洋 国家 中国 标准 (ii) (iii) 别名 星环古城"
+    },
+    {
+      "name": "自动识别出国家、标准和别名",
+      "passed": true,
+      "detail": "年份 2024 类别 文化遗产 地区 亚洲和太平洋 国家 中国 标准 (ii) (iii) 别名 星环古城"
+    },
+    {
+      "name": "点击创建",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后生成新记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "新记录编号自动生成",
+      "passed": true,
+      "detail": "999002"
+    },
+    {
+      "name": "新记录带本地测试标记",
+      "passed": true,
+      "detail": "local_added"
+    },
+    {
+      "name": "识别字段保存正确",
+      "passed": true,
+      "detail": "{'year_inscribed': 2024, 'category_code': 'Cultural', 'iso_codes': ['CN'], 'criteria_codes': ['ii', 'iii']}"
+    },
+    {
+      "name": "识别别名保存正确",
+      "passed": true,
+      "detail": "['星环古城']"
+    },
+    {
+      "name": "未识别坐标保持为空",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员列表自动筛选测试数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "新记录也可通过回答式编号链接显示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "只有名称和介绍也可创建",
+      "passed": true,
+      "detail": "新增成功"
+    },
+    {
+      "name": "未填写字段保持为空而不是默认值",
+      "passed": true,
+      "detail": "{'year_inscribed': None, 'category_code': None, 'iso_codes': []}"
+    }
+  ]
+}

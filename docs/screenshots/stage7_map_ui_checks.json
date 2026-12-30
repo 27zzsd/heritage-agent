@@ -1,0 +1,111 @@
+{
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "地图从回答链接进入并显示定位上下文",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "地图数量区显示全部 1273 处、地图 1271 处",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "进入地图后自动滚动到地图附近",
+      "passed": true,
+      "detail": "map top=91"
+    },
+    {
+      "name": "点击长城高亮卡片",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击节点后显示地图详情卡",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "详情卡含图谱关系入口",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "查看图谱关系可跳转",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "地图详情可进入数据核查页的遗产详情",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "2000 年存在于时间轴",
+      "passed": true,
+      "detail": "年份数 47"
+    },
+    {
+      "name": "点击时间轴 2000 年，地图默认显示截至该年",
+      "passed": true,
+      "detail": "共 688 处"
+    },
+    {
+      "name": "时间轴显示当前地图年份",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击仅当年模式",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "仅当年模式只显示 2000 年当年列入",
+      "passed": true,
+      "detail": "共 61 处"
+    },
+    {
+      "name": "仅当年模式仍保留回答定位",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击全部年份",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "清除年份后恢复全量地图",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "回答地图链接可携带国家、类别和年份筛选",
+      "passed": true,
+      "detail": "共 20 处"
+    },
+    {
+      "name": "筛选链接仍显示回答定位",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "筛选链接的类别选中文化遗产",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "点击查看数据链",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "地图上下文返回回答数据链",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

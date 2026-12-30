@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymysql
+redis
+python-dotenv
+langchain-openai
+langchain-core
+py2neo
+python-jose

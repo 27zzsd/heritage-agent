@@ -1,0 +1,77 @@
+{
+  "time": "2026-12-29 11:55:18",
+  "passed": 13,
+  "total": 13,
+  "checks": [
+    {
+      "name": "未登录可以直接打开 /data 只读页",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未解锁时不显示管理员数据维护面板",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "聊天回答来源变成可点击的数据链链接",
+      "passed": true,
+      "detail": "/data?trace=03dc8d5b9a8d461da45250e305b9d9a0"
+    },
+    {
+      "name": "来源链接文字包含点击查看数据链",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "来源链接打开 trace：显示工具名、参数与相关遗产",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 页显示 Heritage 节点关系链",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员输入错误密码被拒绝并显示提示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员密码解锁后出现增删改查面板",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员 API 创建临时遗产成功",
+      "passed": true,
+      "detail": "新增成功"
+    },
+    {
+      "name": "管理员编辑弹窗打开并显示编号",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员通过页面保存修改成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "管理员通过页面删除临时遗产成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后公开图谱详情返回 404",
+      "passed": true,
+      "detail": "未找到该世界遗产"
+    }
+  ],
+  "screenshots": [
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage5_data_readonly.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage5_data_trace.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage5_admin_unlocked.png"
+  ]
+}

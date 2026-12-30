@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-29 10:38:02",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "未登录访问 /dashboard 被路由守卫拦回登录页",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "登录成功后 localStorage 保存 access_token/username",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器本地没有明文回到 query username 依赖",
+      "passed": true,
+      "detail": "http://127.0.0.1:8089/chat"
+    },
+    {
+      "name": "JWT 下 SSE 聊天真实回答长城",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "JWT 下历史菜单出现并可还原整条链",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "JWT 下看板时间轴 1273 / 47 年 / 2000 年 61",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "JWT 下地图 1271 点、四张 canvas",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "坏 token 访问受保护路由被清空并回登录页",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage4_login.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage4_chat.png",
+    "D:\\dsgongzuoqu\\heritage_agent\\docs\\screenshots\\stage4_dashboard.png"
+  ]
+}

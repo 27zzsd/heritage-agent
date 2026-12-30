@@ -1,0 +1,26 @@
+{
+  "name": "heritage_agent_frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.23.0",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.14.10",
+    "marked": "^18.4.4",
+    "topojson-client": "^3.1.0",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.5"
+  }
+}

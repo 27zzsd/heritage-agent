@@ -1,0 +1,54 @@
+:root {
+  --heritage-ink: #24322d;
+  --heritage-muted: #6d756f;
+  --heritage-bg: #f4efe4;
+  --heritage-surface: #fffdf8;
+  --heritage-line: #e4d9c8;
+  --heritage-primary: #2f6b5e;
+  --heritage-primary-dark: #1f4f45;
+  --heritage-gold: #c89b3c;
+  --heritage-terracotta: #b85c38;
+
+  --el-color-primary: #2f6b5e;
+  --el-color-primary-light-3: #5c9487;
+  --el-color-primary-light-5: #8fb8ae;
+  --el-color-primary-light-7: #bfd8d2;
+  --el-color-primary-light-8: #d3e4e0;
+  --el-color-primary-light-9: #e7f0ee;
+  --el-color-primary-dark-2: #225449;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--heritage-bg);
+  color: var(--heritage-ink);
+  font-family: 'Inter', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB',
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(200, 155, 60, 0.28);
+}

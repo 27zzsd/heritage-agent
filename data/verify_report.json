@@ -1,0 +1,802 @@
+{
+  "csv": "D:\\dsgongzuoqu\\heritage_agent\\data\\heritage_clean.csv",
+  "total_checks": 31,
+  "passed": 31,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Heritage 节点数",
+      "expected": 1273,
+      "actual": 1273,
+      "passed": true
+    },
+    {
+      "name": "Heritage id 集合与 CSV 一致",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "5 个唯一约束存在",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "类别计数 (HAS_CATEGORY)",
+      "expected": {
+        "Cultural": 991,
+        "Natural": 240,
+        "Mixed": 42
+      },
+      "actual": {
+        "Cultural": 991,
+        "Natural": 240,
+        "Mixed": 42
+      },
+      "passed": true
+    },
+    {
+      "name": "地区计数 (IN_REGION)",
+      "expected": {
+        "Asia and the Pacific": 313,
+        "Europe and North America": 588,
+        "Arab States": 102,
+        "Latin America and the Caribbean": 155,
+        "Africa": 115
+      },
+      "actual": {
+        "Asia and the Pacific": 313,
+        "Europe and North America": 588,
+        "Arab States": 102,
+        "Latin America and the Caribbean": 155,
+        "Africa": 115
+      },
+      "passed": true
+    },
+    {
+      "name": "国家计数 (LOCATED_IN)",
+      "expected": {
+        "AF": 2,
+        "AL": 4,
+        "MK": 2,
+        "ES": 50,
+        "IT": 62,
+        "FR": 56,
+        "PL": 18,
+        "AT": 12,
+        "BE": 16,
+        "HR": 10,
+        "RO": 11,
+        "UA": 8,
+        "BG": 10,
+        "SI": 5,
+        "SK": 8,
+        "CH": 13,
+        "BA": 5,
+        "DE": 55,
+        "CZ": 17,
+        "DZ": 7,
+        "AD": 1,
+        "AR": 12,
+        "BR": 26,
+        "AU": 21,
+        "AZ": 5,
+        "IR": 30,
+        "BY": 4,
+        "BJ": 3,
+        "BO": 7,
+        "BW": 2,
+        "KH": 5,
+        "CA": 22,
+        "CM": 3,
+        "US": 27,
+        "TD": 2,
+        "CL": 7,
+        "CN": 61,
+        "CO": 9,
+        "CU": 9,
+        "CG": 2,
+        "PA": 5,
+        "CR": 4,
+        "CI": 5,
+        "ME": 4,
+        "CY": 3,
+        "CD": 5,
+        "DK": 13,
+        "DM": 1,
+        "NL": 13,
+        "EC": 5,
+        "EG": 7,
+        "EE": 2,
+        "ET": 12,
+        "GA": 2,
+        "FJ": 1,
+        "FI": 8,
+        "GE": 4,
+        "TH": 9,
+        "GH": 2,
+        "GR": 21,
+        "GT": 4,
+        "VA": 2,
+        "HU": 8,
+        "IS": 3,
+        "IN": 45,
+        "ID": 10,
+        "TR": 22,
+        "IQ": 6,
+        "IE": 2,
+        "IL": 9,
+        "JP": 27,
+        "JM": 2,
+        "JO": 8,
+        "KZ": 7,
+        "KE": 8,
+        "KI": 1,
+        "LA": 4,
+        "LB": 7,
+        "LS": 1,
+        "ZA": 12,
+        "LY": 5,
+        "LT": 5,
+        "MG": 3,
+        "MW": 3,
+        "MY": 6,
+        "ML": 4,
+        "MT": 3,
+        "MH": 1,
+        "MU": 2,
+        "MX": 36,
+        "MN": 7,
+        "RU": 33,
+        "MA": 9,
+        "NP": 4,
+        "NO": 8,
+        "OM": 5,
+        "PE": 13,
+        "PH": 6,
+        "PT": 17,
+        "KR": 17,
+        "KN": 1,
+        "SA": 8,
+        "SN": 7,
+        "RS": 5,
+        "SC": 2,
+        "SL": 1,
+        "SG": 1,
+        "SB": 1,
+        "TJ": 5,
+        "UZ": 8,
+        "TM": 5,
+        "LK": 8,
+        "PS": 6,
+        "SR": 3,
+        "SE": 15,
+        "SY": 6,
+        "TN": 10,
+        "AE": 3,
+        "GB": 35,
+        "TZ": 7,
+        "VE": 3,
+        "VN": 9,
+        "YE": 5,
+        "ZW": 5,
+        "AO": 1,
+        "AM": 3,
+        "BH": 3,
+        "BD": 3,
+        "TG": 1,
+        "CV": 1,
+        "KP": 3,
+        "DO": 1,
+        "GM": 2,
+        "HT": 1,
+        "HN": 2,
+        "KG": 3,
+        "LV": 3,
+        "MR": 2,
+        "NA": 2,
+        "NZ": 3,
+        "NI": 2,
+        "NG": 2,
+        "PK": 6,
+        "PY": 1,
+        "QA": 1,
+        "SM": 1,
+        "SS": 1,
+        "SD": 3,
+        "UG": 3,
+        "UY": 3,
+        "VU": 1,
+        "ZM": 1,
+        "AG": 1,
+        "BB": 1,
+        "MD": 1,
+        "BZ": 1,
+        "NE": 3,
+        "BF": 4,
+        "CF": 2,
+        "KM": 1,
+        "GN": 1,
+        "SV": 1,
+        "ER": 1,
+        "GW": 1,
+        "PG": 1,
+        "LU": 1,
+        "FM": 1,
+        "MZ": 2,
+        "MM": 2,
+        "PW": 1,
+        "RW": 2,
+        "LC": 1,
+        "ST": 1
+      },
+      "actual": {
+        "AF": 2,
+        "AL": 4,
+        "MK": 2,
+        "ES": 50,
+        "IT": 62,
+        "FR": 56,
+        "PL": 18,
+        "AT": 12,
+        "BE": 16,
+        "HR": 10,
+        "RO": 11,
+        "UA": 8,
+        "BG": 10,
+        "SI": 5,
+        "SK": 8,
+        "CH": 13,
+        "BA": 5,
+        "DE": 55,
+        "CZ": 17,
+        "DZ": 7,
+        "AD": 1,
+        "AR": 12,
+        "BR": 26,
+        "AU": 21,
+        "AZ": 5,
+        "IR": 30,
+        "BY": 4,
+        "BJ": 3,
+        "BO": 7,
+        "BW": 2,
+        "KH": 5,
+        "CA": 22,
+        "CM": 3,
+        "US": 27,
+        "TD": 2,
+        "CL": 7,
+        "CN": 61,
+        "CO": 9,
+        "CU": 9,
+        "CG": 2,
+        "PA": 5,
+        "CR": 4,
+        "CI": 5,
+        "ME": 4,
+        "CY": 3,
+        "CD": 5,
+        "DK": 13,
+        "DM": 1,
+        "NL": 13,
+        "EC": 5,
+        "EG": 7,
+        "EE": 2,
+        "ET": 12,
+        "GA": 2,
+        "FJ": 1,
+        "FI": 8,
+        "GE": 4,
+        "TH": 9,
+        "GH": 2,
+        "GR": 21,
+        "GT": 4,
+        "VA": 2,
+        "HU": 8,
+        "IS": 3,
+        "IN": 45,
+        "ID": 10,
+        "TR": 22,
+        "IQ": 6,
+        "IE": 2,
+        "IL": 9,
+        "JP": 27,
+        "JM": 2,
+        "JO": 8,
+        "KZ": 7,
+        "KE": 8,
+        "KI": 1,
+        "LA": 4,
+        "LB": 7,
+        "LS": 1,
+        "ZA": 12,
+        "LY": 5,
+        "LT": 5,
+        "MG": 3,
+        "MW": 3,
+        "MY": 6,
+        "ML": 4,
+        "MT": 3,
+        "MH": 1,
+        "MU": 2,
+        "MX": 36,
+        "MN": 7,
+        "RU": 33,
+        "MA": 9,
+        "NP": 4,
+        "NO": 8,
+        "OM": 5,
+        "PE": 13,
+        "PH": 6,
+        "PT": 17,
+        "KR": 17,
+        "KN": 1,
+        "SA": 8,
+        "SN": 7,
+        "RS": 5,
+        "SC": 2,
+        "SL": 1,
+        "SG": 1,
+        "SB": 1,
+        "TJ": 5,
+        "UZ": 8,
+        "TM": 5,
+        "LK": 8,
+        "PS": 6,
+        "SR": 3,
+        "SE": 15,
+        "SY": 6,
+        "TN": 10,
+        "AE": 3,
+        "GB": 35,
+        "TZ": 7,
+        "VE": 3,
+        "VN": 9,
+        "YE": 5,
+        "ZW": 5,
+        "AO": 1,
+        "AM": 3,
+        "BH": 3,
+        "BD": 3,
+        "TG": 1,
+        "CV": 1,
+        "KP": 3,
+        "DO": 1,
+        "GM": 2,
+        "HT": 1,
+        "HN": 2,
+        "KG": 3,
+        "LV": 3,
+        "MR": 2,
+        "NA": 2,
+        "NZ": 3,
+        "NI": 2,
+        "NG": 2,
+        "PK": 6,
+        "PY": 1,
+        "QA": 1,
+        "SM": 1,
+        "SS": 1,
+        "SD": 3,
+        "UG": 3,
+        "UY": 3,
+        "VU": 1,
+        "ZM": 1,
+        "AG": 1,
+        "BB": 1,
+        "MD": 1,
+        "BZ": 1,
+        "NE": 3,
+        "BF": 4,
+        "CF": 2,
+        "KM": 1,
+        "GN": 1,
+        "SV": 1,
+        "ER": 1,
+        "GW": 1,
+        "PG": 1,
+        "LU": 1,
+        "FM": 1,
+        "MZ": 2,
+        "MM": 2,
+        "PW": 1,
+        "RW": 2,
+        "LC": 1,
+        "ST": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "LOCATED_IN 关系数",
+      "expected": 1378,
+      "actual": 1378,
+      "passed": true
+    },
+    {
+      "name": "Country 节点数",
+      "expected": 173,
+      "actual": 173,
+      "passed": true
+    },
+    {
+      "name": "跨国遗产数（连接多国）",
+      "expected": 51,
+      "actual": 51,
+      "passed": true
+    },
+    {
+      "name": "MEETS_CRITERION 关系数",
+      "expected": 2692,
+      "actual": 2692,
+      "passed": true
+    },
+    {
+      "name": "Criterion 节点数",
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "name": "无入选标准的遗产数",
+      "expected": 17,
+      "actual": 17,
+      "passed": true
+    },
+    {
+      "name": "LOCATED_IN 无重复关系",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "IN_REGION 无重复关系",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "HAS_CATEGORY 无重复关系",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "MEETS_CRITERION 无重复关系",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "每个 Heritage 恰有 1 个地区",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "每个 Heritage 恰有 1 个类别",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "无 LOCATED_IN 的 Heritage 数",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "缺中文名数量",
+      "expected": 169,
+      "actual": 169,
+      "passed": true
+    },
+    {
+      "name": "有坐标/geo_point 的 Heritage 数",
+      "expected": 1271,
+      "actual": 1271,
+      "passed": true
+    },
+    {
+      "name": "缺坐标数量",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "name": "年份范围",
+      "expected": [
+        1978,
+        2026
+      ],
+      "actual": [
+        1978,
+        2026
+      ],
+      "passed": true
+    },
+    {
+      "name": "长城 (438)",
+      "expected": {
+        "id": "438",
+        "name_zh": "长城",
+        "name_en": "The Great Wall",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "actual": {
+        "id": "438",
+        "name_zh": "长城",
+        "name_en": "The Great Wall",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "passed": true
+    },
+    {
+      "name": "莫高窟 (440)",
+      "expected": {
+        "id": "440",
+        "name_zh": "莫高窟",
+        "name_en": "Mogao Caves",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "actual": {
+        "id": "440",
+        "name_zh": "莫高窟",
+        "name_en": "Mogao Caves",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "passed": true
+    },
+    {
+      "name": "明清故宫 (439)",
+      "expected": {
+        "id": "439",
+        "name_zh": "明清故宫（北京故宫、沈阳故宫）",
+        "name_en": "Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "actual": {
+        "id": "439",
+        "name_zh": "明清故宫（北京故宫、沈阳故宫）",
+        "name_en": "Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+        "year": 1987,
+        "category": "Cultural",
+        "countries": [
+          "CN"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "passed": true
+    },
+    {
+      "name": "丝绸之路 (1442)",
+      "expected": {
+        "id": "1442",
+        "name_zh": null,
+        "name_en": "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+        "year": 2014,
+        "category": "Cultural",
+        "countries": [
+          "CN",
+          "KG",
+          "KZ"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": [
+          "丝绸之路：长安—天山廊道",
+          "丝绸之路：长安-天山廊道路网",
+          "丝绸之路：长安—天山廊道的路网"
+        ]
+      },
+      "actual": {
+        "id": "1442",
+        "name_zh": null,
+        "name_en": "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+        "year": 2014,
+        "category": "Cultural",
+        "countries": [
+          "CN",
+          "KG",
+          "KZ"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": [
+          "丝绸之路：长安—天山廊道",
+          "丝绸之路：长安-天山廊道路网",
+          "丝绸之路：长安—天山廊道的路网"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "吴哥窟 (668)",
+      "expected": {
+        "id": "668",
+        "name_zh": "吴哥窟",
+        "name_en": "Angkor",
+        "year": 1992,
+        "category": "Cultural",
+        "countries": [
+          "KH"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "actual": {
+        "id": "668",
+        "name_zh": "吴哥窟",
+        "name_en": "Angkor",
+        "year": 1992,
+        "category": "Cultural",
+        "countries": [
+          "KH"
+        ],
+        "region": "Asia and the Pacific",
+        "aliases": []
+      },
+      "passed": true
+    },
+    {
+      "name": "耶路撒冷 (148) 无 LOCATED_IN",
+      "expected": {
+        "id": "148",
+        "name_zh": "耶路撒冷古城及其城墙",
+        "name_en": "Old City of Jerusalem and its Walls",
+        "year": 1981,
+        "category": "Cultural",
+        "countries": [],
+        "region": "Arab States",
+        "aliases": []
+      },
+      "actual": {
+        "id": "148",
+        "name_zh": "耶路撒冷古城及其城墙",
+        "name_en": "Old City of Jerusalem and its Walls",
+        "year": 1981,
+        "category": "Cultural",
+        "countries": [],
+        "region": "Arab States",
+        "aliases": []
+      },
+      "passed": true
+    },
+    {
+      "name": "带 code 的 Category 数",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "name": "独立 heritage 库不含旧医疗节点",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "legacy_label_counts": {
+    "Disease": 0,
+    "Symptom": 0,
+    "Drug": 0,
+    "Department": 0,
+    "Category_total": 3
+  },
+  "category_counts": {
+    "Cultural": 991,
+    "Natural": 240,
+    "Mixed": 42
+  },
+  "region_counts": {
+    "Asia and the Pacific": 313,
+    "Europe and North America": 588,
+    "Arab States": 102,
+    "Latin America and the Caribbean": 155,
+    "Africa": 115
+  },
+  "top_countries_by_heritage": [
+    {
+      "iso": "IT",
+      "name_zh": "意大利",
+      "n": 62
+    },
+    {
+      "iso": "CN",
+      "name_zh": "中国",
+      "n": 61
+    },
+    {
+      "iso": "FR",
+      "name_zh": "法国",
+      "n": 56
+    },
+    {
+      "iso": "DE",
+      "name_zh": "德国",
+      "n": 55
+    },
+    {
+      "iso": "ES",
+      "name_zh": "西班牙",
+      "n": 50
+    },
+    {
+      "iso": "IN",
+      "name_zh": "印度",
+      "n": 45
+    },
+    {
+      "iso": "MX",
+      "name_zh": "墨西哥",
+      "n": 36
+    },
+    {
+      "iso": "GB",
+      "name_zh": "英国",
+      "n": 35
+    },
+    {
+      "iso": "RU",
+      "name_zh": "俄罗斯",
+      "n": 33
+    },
+    {
+      "iso": "IR",
+      "name_zh": "伊朗",
+      "n": 30
+    }
+  ],
+  "criteria_count": 9,
+  "timeline_peak_years": [
+    {
+      "year": 2000,
+      "n": 61
+    },
+    {
+      "year": 1999,
+      "n": 48
+    },
+    {
+      "year": 1979,
+      "n": 45
+    },
+    {
+      "year": 1997,
+      "n": 45
+    },
+    {
+      "year": 2023,
+      "n": 45
+    }
+  ]
+}
