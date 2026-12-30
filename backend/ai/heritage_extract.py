@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import httpx
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
@@ -22,7 +23,7 @@ from ai.heritage_queries import CRITERIA_ORDER, normalize_category
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(PROJECT_ROOT / "backend" / ".env")
+load_dotenv(PROJECT_ROOT / "backend" / ".env", override=True)
 
 
 def _llm() -> ChatOpenAI:
@@ -39,6 +40,8 @@ def _llm() -> ChatOpenAI:
         streaming=False,
         temperature=0,
         timeout=60,
+        # 与聊天模型一致：忽略系统代理，避免本机代理导致 DashScope 连接断开。
+        http_client=httpx.Client(trust_env=False),
     )
 
 

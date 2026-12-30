@@ -20,6 +20,9 @@
         <el-button class="dashboard-btn data-nav-btn" :icon="DataAnalysis" @click="goDataPage">
           遗产查询与管理
         </el-button>
+        <el-button class="dashboard-btn debug-nav-btn" :icon="Monitor" @click="router.push('/debug')">
+          请求调试台
+        </el-button>
       </div>
 
       <div class="sidebar-search">
@@ -181,7 +184,8 @@ import {
   Refresh,
   SwitchButton,
   TrendCharts,
-  DataAnalysis
+  DataAnalysis,
+  Monitor
 } from '@element-plus/icons-vue'
 import { marked } from 'marked'
 import { authHeaders, clearAuth, getToken, getUsername } from '../utils/auth'

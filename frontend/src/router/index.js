@@ -22,6 +22,10 @@ const routes = [
         component: () => import('../components/HeritageData.vue')
     },
     {
+        path: '/debug',
+        component: () => import('../components/DebugConsole.vue')
+    },
+    {
         path: '/hello',
         component: () => import('../components/HelloWorld.vue')
     }

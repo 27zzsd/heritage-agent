@@ -22,16 +22,15 @@
     <main class="dashboard-content">
       <section class="dashboard-hero">
         <div class="hero-copy">
-          <div class="hero-kicker">TEMPORAL · SPATIAL · GRAPH</div>
-          <h2>在时间与空间中，<br />阅读人类共同的遗产</h2>
-          <p>
-            图表直接读取后端 Neo4j 统计接口，不经过大模型生成。
-            所有数字都来自 UNESCO 官方世界遗产名录的课程项目快照。
-          </p>
+          <h2>
+            以时间为轴<br />
+            以空间为卷<br />
+            <span>读懂人类共同的遗产</span>
+          </h2>
         </div>
         <div class="hero-chips">
           <div class="hero-chip"><span>时间</span>年度列入趋势</div>
-          <div class="hero-chip"><span>类别</span>文化 · 自然 · 双重</div>
+          <div class="hero-chip"><span>类别</span>文化 自然 双重</div>
           <div class="hero-chip"><span>国家</span>拥有量排行</div>
         </div>
       </section>
@@ -196,88 +195,120 @@ async function handleLogout() {
 .dashboard-hero {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 28px;
-  padding: 30px 34px;
-  margin-bottom: 22px;
-  border-radius: 22px;
+  align-items: center;
+  gap: 40px;
+  min-height: 238px;
+  padding: 36px 46px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: #f8f2e5;
   background:
-    radial-gradient(circle at 84% 18%, rgba(200, 155, 60, 0.28), transparent 32%),
-    linear-gradient(120deg, #163f38 0%, #22584d 62%, #2f6b5e 100%);
-  box-shadow: 0 16px 38px rgba(23, 63, 56, 0.2);
+    radial-gradient(circle at 86% 8%, rgba(230, 197, 117, 0.3), transparent 30%),
+    radial-gradient(circle at 6% 112%, rgba(255, 255, 255, 0.12), transparent 38%),
+    linear-gradient(118deg, #10362f 0%, #1c4b42 52%, #2f6d5f 100%);
+  box-shadow: 0 22px 48px rgba(23, 63, 56, 0.22);
   position: relative;
   overflow: hidden;
+}
+
+.dashboard-hero::before {
+  content: '';
+  position: absolute;
+  left: -130px;
+  top: -170px;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 46px rgba(255, 255, 255, 0.035),
+    0 0 0 96px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
 }
 
 .dashboard-hero::after {
   content: '';
   position: absolute;
-  right: -70px;
-  bottom: -120px;
-  width: 280px;
-  height: 280px;
-  border: 1px solid rgba(231, 200, 115, 0.25);
+  right: -74px;
+  bottom: -146px;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(231, 200, 115, 0.28);
   border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(231, 200, 115, 0.05);
+  pointer-events: none;
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
+  padding-left: 26px;
 }
 
-.hero-kicker {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: #e6c575;
-  font-weight: 700;
-  margin-bottom: 12px;
+.hero-copy::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f0d58a, rgba(240, 213, 138, 0.1));
 }
 
 .hero-copy h2 {
   margin: 0;
-  font-family: Georgia, 'Songti SC', 'SimSun', serif;
-  font-size: clamp(26px, 3.2vw, 38px);
-  line-height: 1.28;
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.22;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
+  color: #fbf5e8;
+  text-shadow: 0 8px 26px rgba(5, 25, 22, 0.28);
 }
 
-.hero-copy p {
-  margin: 14px 0 0;
-  max-width: 680px;
-  color: rgba(248, 242, 229, 0.8);
-  font-size: 14px;
-  line-height: 1.8;
+.hero-copy h2 span {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.56em;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #e6c575;
 }
 
 .hero-chips {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
   position: relative;
   z-index: 1;
   flex-shrink: 0;
 }
 
 .hero-chip {
-  min-width: 190px;
-  padding: 10px 14px;
-  border: 1px solid rgba(231, 200, 115, 0.26);
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  min-width: 228px;
+  padding: 11px 16px;
+  border: 1px solid rgba(231, 200, 115, 0.22);
+  background: rgba(7, 30, 26, 0.22);
+  border-radius: 10px;
   font-size: 13px;
+  letter-spacing: 0.04em;
   color: #f6edda;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
 }
 
 .hero-chip span {
   display: inline-block;
-  min-width: 42px;
+  min-width: 46px;
+  margin-right: 12px;
+  padding-right: 12px;
+  border-right: 1px solid rgba(231, 200, 115, 0.32);
   color: #e6c575;
   font-weight: 700;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
 }
 
 .chart-grid {
@@ -308,6 +339,8 @@ async function handleLogout() {
   .dashboard-hero {
     align-items: flex-start;
     flex-direction: column;
+    gap: 26px;
+    padding: 30px 30px;
   }
   .hero-chips {
     flex-direction: row;
@@ -331,7 +364,13 @@ async function handleLogout() {
     padding: 16px 12px 24px;
   }
   .dashboard-hero {
-    padding: 22px 20px;
+    padding: 26px 22px;
+  }
+  .hero-copy {
+    padding-left: 18px;
+  }
+  .hero-copy h2 {
+    font-size: clamp(28px, 8vw, 38px);
   }
   .welcome {
     display: none;

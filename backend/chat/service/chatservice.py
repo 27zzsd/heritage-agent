@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import time
 import uuid
 
 from langchain_core.messages import (
@@ -23,6 +24,7 @@ from ai.LoadTools import LOCAL_SOURCE_NOTE, SYSTEM_PROMPT, TOOLS, llm, tools_map
 from chat.dao import HistoryDao, TraceDao, chatdao
 from chat.entity.ConversationEntity import ConversationEntity
 from chat.service.map_link import build_map_link, build_source_url
+from common.debug_store import add_event, interrupt_trace, update_event
 
 
 # ===== 上下文配置 =====
@@ -97,20 +99,92 @@ def _text_of(content) -> str:
     return "" if content is None else str(content)
 
 
-def _invoke_tool(tool_call: dict) -> dict:
+def _serialize_messages(messages: list[BaseMessage]) -> list[dict]:
+    """把发给模型的消息转换成调试页可读的 OpenAI 风格结构。"""
+    role_map = {"system": "system", "human": "user", "ai": "assistant", "tool": "tool"}
+    result = []
+    for message in messages:
+        role = role_map.get(getattr(message, "type", ""), getattr(message, "type", "unknown"))
+        item: dict = {"role": role, "content": _text_of(getattr(message, "content", ""))}
+        tool_calls = getattr(message, "tool_calls", None)
+        if tool_calls:
+            item["tool_calls"] = [
+                {
+                    "id": tc.get("id"),
+                    "name": tc.get("name"),
+                    "args": tc.get("args") or {},
+                }
+                for tc in tool_calls
+            ]
+        if role == "tool":
+            item["tool_call_id"] = getattr(message, "tool_call_id", None)
+            if getattr(message, "name", None):
+                item["name"] = message.name
+        result.append(item)
+    return result
+
+
+def _error_info(exc: Exception) -> tuple[int | None, str]:
+    status_code = getattr(exc, "status_code", None)
+    if status_code is None:
+        status_code = getattr(getattr(exc, "response", None), "status_code", None)
+    return status_code, f"{type(exc).__name__}: {str(exc)[:1000]}"
+
+
+def _invoke_tool(tool_call: dict, trace_id: str | None = None) -> dict:
     name = tool_call.get("name")
     tool = tools_map.get(name)
+    started = time.perf_counter()
+    event = add_event(
+        kind="tool",
+        title=f"工具调用 {name or '未知工具'}",
+        trace_id=trace_id,
+        status="running",
+        request={
+            "tool": name,
+            "args": tool_call.get("args") or {},
+            "tool_call_id": tool_call.get("id"),
+        },
+        extra={"tool": name},
+    )
     if tool is None:
-        return {"error": f"未知工具：{name}"}
+        result = {"error": f"未知工具：{name}"}
+        update_event(
+            event["id"],
+            status="error",
+            duration_ms=int((time.perf_counter() - started) * 1000),
+            response={"result": result},
+            error=result["error"],
+        )
+        return result
     try:
-        return tool.invoke(tool_call.get("args") or {})
+        result = tool.invoke(tool_call.get("args") or {})
+        is_error = isinstance(result, dict) and bool(result.get("error"))
+        update_event(
+            event["id"],
+            status="error" if is_error else "success",
+            duration_ms=int((time.perf_counter() - started) * 1000),
+            response={"result": result},
+            error=str(result.get("error")) if is_error else None,
+        )
+        return result
     except Exception as exc:
         print(f"[chat] 工具 {name} 执行失败：{type(exc).__name__}")
-        return {"error": f"工具执行失败：{type(exc).__name__}"}
+        result = {"error": f"工具执行失败：{type(exc).__name__}"}
+        update_event(
+            event["id"],
+            status="error",
+            duration_ms=int((time.perf_counter() - started) * 1000),
+            response={"result": result},
+            error=f"{type(exc).__name__}: {str(exc)[:500]}",
+        )
+        return result
 
 
 def chat(question: str, username: str = "cc", parent_id: int = 0):
     """生成器：yield 文本块，最后 yield {"_saved_history_id": id}。"""
+
+    state = {"chat_event_id": None, "trace_id": None, "finished": False}
 
     def generator():
         messages: list[BaseMessage] = [SystemMessage(content=SYSTEM_PROMPT)]
@@ -124,25 +198,100 @@ def chat(question: str, username: str = "cc", parent_id: int = 0):
         trace_id = uuid.uuid4().hex
         tool_trace: list[dict] = []
         had_error = False
+        chat_error: str | None = None
+        rounds_used = 0
+        chat_started = time.perf_counter()
+        chat_event = add_event(
+            kind="chat",
+            title="前端输入 / 后端收到聊天请求",
+            trace_id=trace_id,
+            status="running",
+            status_code=200,
+            request={
+                "method": "GET",
+                "path": "/chat",
+                "query": {"question": question, "parent_id": parent_id},
+                "input": question,
+                "username": username,
+                "accept": "text/event-stream",
+            },
+            extra={"question": question, "username": username},
+        )
+        state["chat_event_id"] = chat_event["id"]
+        state["trace_id"] = trace_id
 
         try:
             for round_index in range(MAX_TOOL_ROUNDS):
+                rounds_used = round_index + 1
                 ai_msg = None
                 round_llm = first_round_llm if (force_tool and round_index == 0) else llm
-                for chunk in round_llm.stream(messages):
-                    text = _text_of(chunk.content)
-                    if text:
-                        answer_parts.append(text)
-                        yield text
-                    if getattr(chunk, "tool_call_chunks", None):
-                        ai_msg = chunk if ai_msg is None else ai_msg + chunk
+                round_started = time.perf_counter()
+                round_parts: list[str] = []
+                llm_event = add_event(
+                    kind="llm",
+                    title=f"后端调用大模型（第 {round_index + 1} 轮）",
+                    trace_id=trace_id,
+                    status="running",
+                    request={
+                        "model": getattr(llm, "model_name", None),
+                        "stream": True,
+                        "temperature": getattr(llm, "temperature", None),
+                        "tool_choice": (
+                            "required" if (force_tool and round_index == 0) else "auto"
+                        ),
+                        "tools_count": len(TOOLS),
+                        "tools": [getattr(tool, "name", "") for tool in TOOLS],
+                        "messages": _serialize_messages(messages),
+                    },
+                    extra={"round": round_index + 1, "model": getattr(llm, "model_name", None)},
+                )
+                try:
+                    for chunk in round_llm.stream(messages):
+                        text = _text_of(chunk.content)
+                        if text:
+                            round_parts.append(text)
+                            answer_parts.append(text)
+                            yield text
+                        if getattr(chunk, "tool_call_chunks", None):
+                            ai_msg = chunk if ai_msg is None else ai_msg + chunk
+                except Exception as exc:
+                    status_code, error_text = _error_info(exc)
+                    update_event(
+                        llm_event["id"],
+                        status="error",
+                        status_code=status_code,
+                        duration_ms=int((time.perf_counter() - round_started) * 1000),
+                        response={"content": "".join(round_parts), "streamed": True},
+                        error=error_text,
+                    )
+                    raise
+                else:
+                    tool_calls = [
+                        {
+                            "id": tc.get("id"),
+                            "name": tc.get("name"),
+                            "args": tc.get("args") or {},
+                        }
+                        for tc in (getattr(ai_msg, "tool_calls", None) or [])
+                    ]
+                    update_event(
+                        llm_event["id"],
+                        status="success",
+                        status_code=200,
+                        duration_ms=int((time.perf_counter() - round_started) * 1000),
+                        response={
+                            "content": "".join(round_parts),
+                            "tool_calls": tool_calls,
+                            "streamed": True,
+                        },
+                    )
 
                 if not ai_msg or not ai_msg.tool_calls:
                     break
 
                 messages.append(ai_msg)
                 for tc in ai_msg.tool_calls:
-                    result = _invoke_tool(tc)
+                    result = _invoke_tool(tc, trace_id=trace_id)
                     tool_trace.append(
                         {
                             "step": len(tool_trace) + 1,
@@ -163,9 +312,11 @@ def chat(question: str, username: str = "cc", parent_id: int = 0):
                     fallback = "抱歉，这次查询步骤过多，暂时无法完成。请缩小问题范围后再试。"
                     answer_parts.append(fallback)
                     had_error = True
+                    chat_error = "超过最大工具调用轮数"
                     yield fallback
         except Exception as exc:
             print(f"[chat] 模型/工具调用异常：{type(exc).__name__}: {str(exc)[:200]}")
+            _, chat_error = _error_info(exc)
             fallback = "抱歉，智能体调用模型或知识图谱时出错，暂时无法回答。请确认网络、模型配置和 Neo4j 服务后重试。"
             answer_parts.append(fallback)
             had_error = True
@@ -175,6 +326,7 @@ def chat(question: str, username: str = "cc", parent_id: int = 0):
         if not full_answer:
             full_answer = "抱歉，这次没有生成有效回答，请换个问法再试。"
             had_error = True
+            chat_error = chat_error or "模型没有返回有效回答"
             yield full_answer
 
         # 有图谱命中时追加本地来源和数据链/地图链接；
@@ -219,9 +371,34 @@ def chat(question: str, username: str = "cc", parent_id: int = 0):
                 full_answer,
                 tool_trace,
             )
+        update_event(
+            chat_event["id"],
+            status="error" if had_error else "success",
+            status_code=200,
+            duration_ms=int((time.perf_counter() - chat_started) * 1000),
+            response={
+                "type": "text/event-stream",
+                "answer": full_answer,
+                "history_id": history_id,
+                "had_error": had_error,
+                "tool_calls_count": len(tool_trace),
+                "rounds": rounds_used,
+            },
+            error=chat_error,
+        )
+        state["finished"] = True
         yield {"_saved_history_id": history_id}
 
-    return generator()
+    inner = generator()
+
+    def wrapped():
+        try:
+            yield from inner
+        finally:
+            if not state["finished"] and state["trace_id"]:
+                interrupt_trace(state["trace_id"])
+
+    return wrapped()
 
 
 def save_conversation_result(conversationEntity: ConversationEntity, username=None):

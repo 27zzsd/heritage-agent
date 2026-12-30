@@ -11,6 +11,7 @@ from chat.controller.UserController import user_router
 from heritage_controller import heritage_router
 from trace_controller import trace_router
 from admin_controller import admin_router
+from debug_controller import debug_router
 
 
 app = FastAPI(
@@ -60,6 +61,7 @@ app.include_router(user_router)
 app.include_router(heritage_router)
 app.include_router(trace_router)
 app.include_router(admin_router)
+app.include_router(debug_router)
 
 
 if __name__ == "__main__":
